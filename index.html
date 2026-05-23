@@ -1,12 +1,187 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mural da Turma</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-    teste aui
+
+<body class="bg-slate-100 min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-indigo-600 text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-6 py-5">
+      <h1 class="text-3xl font-bold">📚 Mural da Turma</h1>
+      <p class="text-indigo-100 mt-1">
+        Compartilhe avisos, fotos e novidades da sala.
+      </p>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-8">
+
+    <!-- Formulário -->
+    <section class="bg-white rounded-2xl shadow-md p-6 mb-10">
+      <h2 class="text-2xl font-semibold mb-5">➕ Novo Post</h2>
+
+      <form id="postForm" class="space-y-4">
+        <div>
+          <label class="block font-medium mb-1">Título</label>
+          <input
+            type="text"
+            id="title"
+            placeholder="Digite o título"
+            class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            required
+          />
+        </div>
+
+        <div>
+          <label class="block font-medium mb-1">Descrição</label>
+          <textarea
+            id="description"
+            rows="4"
+            placeholder="Escreva algo..."
+            class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            required
+          ></textarea>
+        </div>
+
+        <div>
+          <label class="block font-medium mb-1">Foto (opcional)</label>
+          <input
+            type="file"
+            id="image"
+            accept="image/*"
+            class="w-full border border-slate-300 rounded-xl px-4 py-2 bg-white"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl font-semibold transition"
+        >
+          Publicar
+        </button>
+      </form>
+    </section>
+
+    <!-- Posts -->
+    <section>
+      <h2 class="text-2xl font-bold mb-6">📰 Posts da Turma</h2>
+
+      <div id="postsContainer" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Post Exemplo 1 -->
+        <div class="bg-white rounded-2xl shadow-md overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+            class="w-full h-52 object-cover"
+            alt="Turma"
+          />
+
+          <div class="p-5">
+            <h3 class="text-xl font-bold mb-2">
+              Trabalho de Ciências
+            </h3>
+
+            <p class="text-slate-600">
+              Não esqueçam de entregar o trabalho até sexta-feira!
+            </p>
+          </div>
+        </div>
+
+        <!-- Post Exemplo 2 -->
+        <div class="bg-white rounded-2xl shadow-md overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3"
+            class="w-full h-52 object-cover"
+            alt="Evento"
+          />
+
+          <div class="p-5">
+            <h3 class="text-xl font-bold mb-2">
+              Feira Cultural 🎭
+            </h3>
+
+            <p class="text-slate-600">
+              A feira cultural acontecerá no próximo sábado às 14h.
+            </p>
+          </div>
+        </div>
+
+        <!-- Post Exemplo 3 -->
+        <div class="bg-white rounded-2xl shadow-md overflow-hidden">
+          <div class="p-5">
+            <h3 class="text-xl font-bold mb-2">
+              Aula Cancelada
+            </h3>
+
+            <p class="text-slate-600">
+              A aula de matemática foi cancelada amanhã.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const form = document.getElementById("postForm");
+    const postsContainer = document.getElementById("postsContainer");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const title = document.getElementById("title").value;
+      const description = document.getElementById("description").value;
+      const imageInput = document.getElementById("image");
+
+      const postCard = document.createElement("div");
+      postCard.className =
+        "bg-white rounded-2xl shadow-md overflow-hidden";
+
+      // Se tiver imagem
+      if (imageInput.files[0]) {
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+          postCard.innerHTML = `
+            <img
+              src="${event.target.result}"
+              class="w-full h-52 object-cover"
+            />
+
+            <div class="p-5">
+              <h3 class="text-xl font-bold mb-2">${title}</h3>
+              <p class="text-slate-600">${description}</p>
+            </div>
+          `;
+
+          postsContainer.prepend(postCard);
+        };
+
+        reader.readAsDataURL(imageInput.files[0]);
+
+      } else {
+        postCard.innerHTML = `
+          <div class="p-5">
+            <h3 class="text-xl font-bold mb-2">${title}</h3>
+            <p class="text-slate-600">${description}</p>
+          </div>
+        `;
+
+        postsContainer.prepend(postCard);
+      }
+
+      form.reset();
+    });
+  </script>
 
 </body>
 </html>
